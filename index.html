@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rakshith G — Software Engineer. Full-stack, AI-driven products and client-facing engineering." />
+  <title>Rakshith_G portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__brand">
+      <img class="nav__avatar" src="assets/profile.webp" alt="" width="512" height="512" />
+      <span class="prompt">~</span><span class="nav__name">rakshith</span><span class="caret">_</span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#about">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        about
+      </a>
+      <a href="#skills">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        skills
+      </a>
+      <a href="#experience">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        experience
+      </a>
+      <a href="#projects">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        projects
+      </a>
+      <a href="#profiles">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        profiles
+      </a>
+      <a href="#contact">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        contact
+      </a>
+    </nav>
+    <a class="nav__resume" href="Rakshith_G_Resume.pdf" download>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      resume
+    </a>
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__inner">
+        <div class="terminal reveal" data-reveal>
+          <div class="terminal__bar">
+            <span class="dot dot--red"></span>
+            <span class="dot dot--yellow"></span>
+            <span class="dot dot--green"></span>
+            <span class="terminal__title">rake@dev: ~/portfolio</span>
+          </div>
+          <div class="terminal__body">
+            <div class="terminal__content">
+            <div class="terminal__main">
+            <p class="line"><span class="prompt">rake@dev</span><span class="sep">:</span><span class="path">~</span><span class="dollar">$</span> <span class="cmd">whoami</span></p>
+            <h1 class="hero__name">Rakshith G</h1>
+            <p class="hero__role"><span class="prompt">rake@dev</span><span class="dollar">$</span> <span class="cmd">cat role.txt</span></p>
+            <p class="hero__type">
+              <span class="accent">&gt;</span>
+              <span id="typed"></span><span class="cursor"></span>
+            </p>
+            <p class="hero__blurb">
+              Software engineer building full-stack and AI-driven products — from LLM-powered
+              backends to clean, scalable frontends. I like owning features end-to-end.
+            </p>
+            <div class="hero__badges">
+              <span class="hbadge"><span class="hbadge__dot"></span>DSA</span>
+              <span class="hbadge"><span class="hbadge__dot"></span>Full-Stack</span>
+              <span class="hbadge"><span class="hbadge__dot"></span>AI / ML</span>
+              <span class="hbadge"><span class="hbadge__dot"></span>LLM &amp; RAG</span>
+              <span class="hbadge"><span class="hbadge__dot"></span>Cloud</span>
+            </div>
+            <div class="hero__actions">
+              <a href="#projects" class="btn btn--primary">./view-projects</a>
+              <a href="Rakshith_G_Resume.pdf" download class="btn btn--ghost">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                download-resume
+              </a>
+            </div>
+            </div>
+            <aside class="hero__avatar reveal" data-reveal style="transition-delay:150ms">
+              <div class="avatar-wrap">
+                <img class="avatar" src="assets/profile.webp" alt="Rakshith G" width="512" height="512" />
+              </div>
+              <div class="avatar-status"><span class="pulse"></span> open to opportunities</div>
+            </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down">
+        <span>scroll</span>
+        <span class="scroll-hint__line"></span>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <h2 class="section__title reveal" data-reveal>
+        <svg class="ico sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="prompt">$</span> whoami --verbose
+      </h2>
+      <div class="about">
+        <div class="about__text reveal" data-reveal>
+          <p>
+            I'm a software engineer with hands-on experience across <strong>full-stack development</strong>,
+            <strong>AI-driven products</strong>, and client-facing engagements, backed by strong foundations
+            in AI and Data Structures &amp; Algorithms.
+          </p>
+          <p>
+            I'm looking to bring this into a product-based engineering role where I can own features
+            end-to-end, write clean scalable code, and keep growing while building technology that
+            has real impact.
+          </p>
+          <ul class="about__facts">
+            <li><span class="k">education</span> B.E. in Electronics &amp; Communication Engineering <span class="mut">— Global Academy of Technology (2021–2025)</span></li>
+            <li><span class="k">focus</span> Full-stack · AI/ML · LLM &amp; RAG systems</li>
+            <li><span class="k">location</span> Bangalore, India</li>
+          </ul>
+        </div>
+        <aside class="about__card reveal" data-reveal>
+          <div class="about__card-head">// quick_stats</div>
+          <div class="stat"><span class="stat__num" data-count="4">0</span><span class="stat__label">roles shipped</span></div>
+          <div class="stat"><span class="stat__num" data-count="5">0</span><span class="stat__label">projects built</span></div>
+          <div class="stat"><span class="stat__num" data-count="4">0</span><span class="stat__label">certifications</span></div>
+          <div class="stat"><span class="stat__num" data-count="3">0</span><span class="stat__label">talks / awards</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <h2 class="section__title reveal" data-reveal>
+        <svg class="ico sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span class="prompt">$</span> ls ./skills
+      </h2>
+      <div class="skills" id="skillsGrid"></div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience">
+      <h2 class="section__title reveal" data-reveal>
+        <svg class="ico sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span class="prompt">$</span> cat experience.log
+      </h2>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <h2 class="section__title reveal" data-reveal>
+        <svg class="ico sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span class="prompt">$</span> git log --projects
+      </h2>
+      <div class="projects" id="projectsGrid"></div>
+    </section>
+
+    <!-- ============ CODING PROFILES ============ -->
+    <section class="section" id="profiles">
+      <h2 class="section__title reveal" data-reveal>
+        <svg class="ico sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        <span class="prompt">$</span> ls ~/coding-profiles
+      </h2>
+      <p class="section__lead reveal" data-reveal>
+        Where I sharpen data structures, algorithms and problem solving — the core of big-tech interviews.
+      </p>
+      <div class="profiles" id="profilesGrid"></div>
+    </section>
+
+    <!-- ============ CREDENTIALS ============ -->
+    <section class="section" id="credentials">
+      <h2 class="section__title reveal" data-reveal>
+        <svg class="ico sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        <span class="prompt">$</span> cat achievements.txt
+      </h2>
+      <div class="credentials">
+        <div class="cred-col reveal" data-reveal>
+          <h3 class="cred-col__head">certifications</h3>
+          <ul class="cred-list">
+            <li><span class="tick">✓</span> <span>Data Science using Python <span class="mut">— IIT Madras</span></span></li>
+            <li><span class="tick">✓</span> <span>Artificial Intelligence <span class="mut">— Infosys</span></span></li>
+            <li><span class="tick">✓</span> <span>Git &amp; GitHub <span class="mut">— Microsoft</span></span></li>
+            <li><span class="tick">✓</span> <span>Data Structures &amp; Algorithms <span class="mut">— TUF+</span></span></li>
+          </ul>
+        </div>
+        <div class="cred-col reveal" data-reveal>
+          <h3 class="cred-col__head">achievements</h3>
+          <ul class="cred-list">
+            <li><span class="tick">★</span> <span>Vice-Chairperson, IEEE ComSoc Student Chapter — organized NEXUS Hackathon</span></li>
+            <li><span class="tick">★</span> <span>IEEE R10 ACEI Entrepreneurship Ambassador 2025, Bangalore Section</span></li>
+            <li><span class="tick">★</span> <span>Conference Presenter, ICATECS-2024 — Heart Failure Detection using Explainable AI</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section--contact" id="contact">
+      <h2 class="section__title reveal" data-reveal>
+        <svg class="ico sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        <span class="prompt">$</span> connect --with-me
+      </h2>
+      <p class="contact__lead reveal" data-reveal>
+        Open to product-based engineering roles and interesting problems. The fastest way to reach me is email.
+      </p>
+      <div class="contact__links reveal" data-reveal>
+        <a class="contact__link" href="mailto:rakshithg.6113@gmail.com">
+          <span class="contact__ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </span>
+          <span class="contact__body"><span class="contact__key">email</span><span class="contact__val">rakshithg.6113@gmail.com</span></span>
+        </a>
+        <a class="contact__link" href="tel:+917019729247">
+          <span class="contact__ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span class="contact__body"><span class="contact__key">phone</span><span class="contact__val">+91&nbsp;7019729247</span></span>
+        </a>
+        <a class="contact__link" href="https://github.com/Rakshithg6" target="_blank" rel="noopener">
+          <span class="contact__ic">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.29 0 .32.21.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/></svg>
+          </span>
+          <span class="contact__body"><span class="contact__key">github</span><span class="contact__val">github.com/Rakshithg6</span></span>
+        </a>
+        <a class="contact__link" href="https://www.linkedin.com/in/Rakshith_G" target="_blank" rel="noopener">
+          <span class="contact__ic">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          </span>
+          <span class="contact__body"><span class="contact__key">linkedin</span><span class="contact__val">linkedin.com/in/Rakshith_G</span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><span class="prompt">rake@dev</span><span class="dollar">$</span> echo "built with HTML, CSS &amp; vanilla JS"</p>
+    <p class="footer__copy">© <span id="year"></span> Rakshith G. All systems operational.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
