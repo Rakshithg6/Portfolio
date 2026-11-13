@@ -71,7 +71,7 @@
       meta: 'Full-time · Client-facing', mono: 'EY', logo: 'assets/ey-logo.webp',
       tint: '#ffe600', tint2: '#ffb800',
       points: [
-        'Worked on the Doctor Payout POC for a healthcare client, helping build onboarding and payout-related workflows on the Cloud Nine platform.',
+        'Worked on the Doctor Payout POC for a healthcare client, helping build onboarding and payout-related workflows on the Health Care platform.',
         'Contributed to the Jewellery Analyzer engagement, working on data analysis and reporting features for the client.',
         'Picked up hands-on experience with React and Node.js in a live client setting, along with better Git practices.'
       ]
