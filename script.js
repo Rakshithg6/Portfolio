@@ -67,7 +67,7 @@
   // domain -> real logo via favicon service; no domain -> monogram tile
   const EXPERIENCE = [
     {
-      role: 'Senior Analyst', at: 'EY (FAAS)', date: 'Mar 2026 – Oct 2026',
+      role: 'Analyst', at: 'EY (FAAS)', date: 'Mar 2026 – Oct 2026',
       meta: 'Full-time · Client-facing', mono: 'EY', logo: 'assets/ey-logo.webp',
       tint: '#ffe600', tint2: '#ffb800',
       points: [
