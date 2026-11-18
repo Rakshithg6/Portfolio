@@ -39,6 +39,8 @@ Almost everything lives at the top of **`script.js`**:
 
 Contact links and the hero copy are in `index.html`.
 
+**Cal.com booking:** `CAL_URL` near the top of `script.js` holds the public profile link (`https://cal.com/rakshith-g-wkofxm`). The "schedule-a-call" hero button and the contact card open an inline Cal.com calendar (month view, dark theme) inside the page; the embed script loads from `app.cal.com` on first click only. The `15 min` / `30 min` buttons in the booking bar switch events by their slug (`data-cal-event` in `index.html`) — add or remove one there to match your Cal.com event types. Leave `CAL_URL` empty to hide the booking UI.
+
 ### Icons
 
 - **Tech / skills / stack** — official logos from `https://cdn.simpleicons.org/<slug>`. Append a color when the brand color is too dark for the theme, e.g. `github/ffffff`, `express/ffffff`, `django/44B78B`.

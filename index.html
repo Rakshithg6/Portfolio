@@ -94,6 +94,10 @@
                 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 download-resume
               </a>
+              <button type="button" class="btn btn--ghost btn--cal" data-cal data-cal-open>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                schedule-a-call
+              </button>
             </div>
             </div>
             <aside class="hero__avatar reveal" data-reveal style="transition-delay:150ms">
@@ -139,7 +143,7 @@
         <aside class="about__card reveal" data-reveal>
           <div class="about__card-head">// quick_stats</div>
           <div class="stat"><span class="stat__num" data-count="4">0</span><span class="stat__label">roles shipped</span></div>
-          <div class="stat"><span class="stat__num" data-count="5">0</span><span class="stat__label">projects built</span></div>
+          <div class="stat"><span class="stat__num" data-count="7">0</span><span class="stat__label">projects built</span></div>
           <div class="stat"><span class="stat__num" data-count="4">0</span><span class="stat__label">certifications</span></div>
           <div class="stat"><span class="stat__num" data-count="3">0</span><span class="stat__label">talks / awards</span></div>
         </aside>
@@ -246,6 +250,34 @@
           </span>
           <span class="contact__body"><span class="contact__key">linkedin</span><span class="contact__val">linkedin.com/in/Rakshith_G</span></span>
         </a>
+      </div>
+
+      <div class="booking" id="booking" data-cal hidden>
+        <button class="booking__toggle" id="calToggle" type="button" aria-expanded="false" aria-controls="calPanel">
+          <span class="contact__ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+          </span>
+          <span class="contact__body">
+            <span class="contact__key">schedule</span>
+            <span class="contact__val">book a call with me</span>
+          </span>
+          <span class="booking__hint">open calendar
+            <svg class="booking__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </button>
+        <div class="booking__panel" id="calPanel" hidden>
+          <div class="booking__bar">
+            <span class="booking__title">// availability</span>
+            <div class="segmented" role="group" aria-label="Call length">
+              <button type="button" data-cal-event="15min" aria-pressed="false">15 min</button>
+              <button type="button" data-cal-event="30min" aria-pressed="true">30 min</button>
+            </div>
+            <a class="booking__open" id="calOpen" href="#" target="_blank" rel="noopener">open in cal.com
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+          <div class="booking__embed" id="calInline"></div>
+        </div>
       </div>
     </section>
   </main>

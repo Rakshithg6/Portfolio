@@ -108,6 +108,32 @@
 
   const PROJECTS = [
     {
+      name: 'JobPilot — Automated Job Discovery & Ranking (n8n)', icon: 'search',
+      points: [
+        'Built a self-hosted job discovery and ranking platform on n8n, Docker, PostgreSQL and Telegram, aggregating software engineering and AI roles across Europe, Germany, the US and remote markets.',
+        'Implemented idempotent job ingestion and deduplication using SHA-256 fingerprints, PostgreSQL unique constraints and ON CONFLICT DO NOTHING, preventing duplicate listings across multiple sources.',
+        'Developed an explainable 0–100 scoring system — skills, title relevance, location, remote eligibility, recency and negative signals — with regional rankings, IMAP alert ingestion from LinkedIn, Indeed and Naukri, and automated Telegram notifications with direct application links.'
+      ],
+      stack: [
+        { t: 'n8n', slug: 'n8n' }, { t: 'Docker', slug: 'docker' },
+        { t: 'PostgreSQL', slug: 'postgresql' }, { t: 'Telegram', slug: 'telegram' },
+        { t: 'IMAP' }, { t: 'TypeScript' }
+      ]
+    },
+    {
+      name: 'Job-Hunter Multi-Agent', icon: 'users',
+      points: [
+        'Designed a 6-agent job-search pipeline in Node.js running on Discord, each agent owning a single responsibility and sharing state via JSON — orchestration instead of one giant prompt.',
+        'Integrated 3 job-search APIs (JSearch, SerpAPI, Hunter.io) and verified postings against 3 ATS platforms (Greenhouse, Lever, Ashby) using company-name normalization and cross-source deduplication.',
+        'Automated Puppeteer-based resume PDF generation, URL-encoded outreach generation, and atomic-write JSON persistence for zero-corruption application tracking.'
+      ],
+      stack: [
+        { t: 'Node.js', slug: 'nodedotjs' }, { t: 'Discord', slug: 'discord' },
+        { t: 'SerpAPI' }, { t: 'Hunter.io' }, { t: 'Greenhouse', slug: 'greenhouse' },
+        { t: 'Puppeteer', slug: 'puppeteer' }
+      ]
+    },
+    {
       name: 'AI-Powered Recruitment Platform', icon: 'users',
       points: [
         'Built a scalable end-to-end system automating resume screening, interview scheduling, and candidate shortlisting.',
@@ -186,6 +212,141 @@
     ));
   }
   const repo = 'https://github.com/Rakshithg6';
+
+  /* ---------------- Cal.com booking ----------------
+     Public profile link. Event buttons switch between CAL_DEFAULT_EVENT
+     and the slugs declared on the [data-cal-event] buttons. */
+  const CAL_URL = 'https://cal.com/rakshith-g-wkofxm';
+  const CAL_DEFAULT_EVENT = '30min';
+
+  (function initBooking() {
+    const nodes = document.querySelectorAll('[data-cal]');
+    if (!nodes.length) return;
+    if (!CAL_URL) { nodes.forEach(n => n.remove()); return; }
+
+    const base = CAL_URL.replace(/[?#].*$/, '').replace(/\/+$/, '');
+    const calBase = base.replace(/^https?:\/\/[^/]+\/?/i, '') || base;
+    const linkFor = slug => calBase + (slug ? '/' + slug : '');
+    let activeSlug = CAL_DEFAULT_EVENT;
+
+    const toggle = document.getElementById('calToggle');
+    const panel = document.getElementById('calPanel');
+    const embed = document.getElementById('calInline');
+    const openLink = document.getElementById('calOpen');
+    const eventButtons = document.querySelectorAll('[data-cal-event]');
+    let started = false;
+
+    if (!toggle || !panel || !embed) return;
+    nodes.forEach(n => n.removeAttribute('hidden'));
+    if (openLink) openLink.href = base + (activeSlug ? '/' + activeSlug : '');
+
+    const showFallback = () => {
+      embed.innerHTML = '<p class="booking__fallback">Calendar could not load. '
+        + '<a href="' + base + (activeSlug ? '/' + activeSlug : '') + '" target="_blank" rel="noopener">Open it on Cal.com</a>.</p>';
+    };
+
+    function renderCal() {
+      if (openLink) openLink.href = base + (activeSlug ? '/' + activeSlug : '');
+      embed.innerHTML = '';
+      window.Cal('inline', {
+        elementOrSelector: '#calInline',
+        calLink: linkFor(activeSlug),
+        config: { layout: 'month_view', theme: 'dark' }
+      });
+    }
+
+    function startEmbed() {
+      if (started) return;
+      started = true;
+
+      // Cal.com embed stub (official snippet, inlined so the script loads lazily).
+      (function (C, A, L) {
+        const push = (a, ar) => { a.q.push(ar); };
+        const doc = C.document;
+        C.Cal = C.Cal || function () {
+          const cal = C.Cal;
+          const ar = arguments;
+          if (!cal.loaded) {
+            cal.ns = {};
+            cal.q = cal.q || [];
+            doc.head.appendChild(doc.createElement('script')).src = A;
+            cal.loaded = true;
+          }
+          if (ar[0] === L) {
+            const api = function () { push(api, arguments); };
+            const namespace = ar[1];
+            api.q = api.q || [];
+            if (typeof namespace === 'string') {
+              cal.ns[namespace] = cal.ns[namespace] || api;
+              push(cal.ns[namespace], ar);
+              push(cal, ['initNamespace', namespace]);
+            } else push(cal, ar);
+            return;
+          }
+          push(cal, ar);
+        };
+      })(window, 'https://app.cal.com/embed/embed.js', 'init');
+
+      try {
+        window.Cal('init', { origin: 'https://app.cal.com' });
+        window.Cal('ui', {
+          theme: 'dark',
+          layout: 'month_view',
+          hideEventTypeDetails: false,
+          cssVarsPerTheme: { dark: { 'cal-brand': '#38f7a5' } }
+        });
+        renderCal();
+      } catch (err) {
+        showFallback();
+        return;
+      }
+
+      const script = document.querySelector('script[src="https://app.cal.com/embed/embed.js"]');
+      if (script) script.addEventListener('error', showFallback);
+    }
+
+    eventButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.calEvent;
+        if (!slug || slug === activeSlug) return;
+        activeSlug = slug;
+        eventButtons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        if (started) renderCal();
+      });
+    });
+
+    const booking = document.getElementById('booking');
+
+    function scrollToBooking() {
+      (booking || panel).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openBooking(scrollToPanel) {
+      if (panel.hidden) {
+        panel.hidden = false;
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.classList.add('is-open');
+        startEmbed();
+      }
+      if (scrollToPanel) setTimeout(scrollToBooking, 60);
+    }
+
+    function closeBooking() {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.classList.remove('is-open');
+    }
+
+    toggle.addEventListener('click', () => {
+      panel.hidden ? openBooking(false) : closeBooking();
+    });
+
+    document.querySelectorAll('[data-cal-open]').forEach(el => {
+      el.addEventListener('click', e => { e.preventDefault(); openBooking(true); });
+    });
+  })();
+
+
 
   function tagHTML(item) {
     const ic = item.slug

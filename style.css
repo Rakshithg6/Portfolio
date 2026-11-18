@@ -229,7 +229,8 @@ svg { display: block; }
 
 .btn {
   display: inline-flex; align-items: center; gap: 9px; padding: 12px 22px; border-radius: 8px;
-  font-size: 13.5px; font-weight: 600; letter-spacing: .3px;
+  font-size: 13.5px; font-weight: 600; letter-spacing: .3px; font-family: inherit;
+  background: transparent; color: var(--text);
   border: 1px solid var(--border-2); transition: .22s; cursor: pointer;
 }
 .btn--primary { background: var(--green); color: #04120c; border-color: var(--green); }
@@ -237,6 +238,10 @@ svg { display: block; }
 .btn--ghost { color: var(--text); }
 .btn--ghost:hover { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
 .btn--ghost .ico { color: var(--green); }
+.btn--cal { border-color: var(--cyan); color: var(--cyan); }
+.btn--cal .ico { color: var(--cyan); }
+.btn--cal:hover { background: var(--cyan); border-color: var(--cyan); color: var(--bg); transform: translateY(-2px); box-shadow: 0 12px 30px -12px var(--cyan); }
+.btn--cal:hover .ico { color: var(--bg); }
 
 .scroll-hint {
   position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
@@ -398,6 +403,51 @@ svg { display: block; }
   padding: 16px 20px; transition: .22s;
 }
 .contact__link:hover { border-color: var(--green); transform: translateY(-3px); background: var(--panel-2); }
+
+/* ---------- Booking (Cal.com inline) ---------- */
+.booking { max-width: 720px; margin: 16px auto 0; text-align: left; }
+.booking__toggle {
+  width: 100%; display: flex; align-items: center; gap: 14px;
+  background: var(--panel); border: 1px solid var(--green-d); border-radius: 10px;
+  padding: 16px 20px; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  transition: .22s;
+}
+.booking__toggle:hover { border-color: var(--green); background: var(--panel-2); transform: translateY(-2px); }
+.booking__toggle .contact__ic { color: var(--cyan); background: rgba(53, 214, 255, 0.08); }
+.booking__hint {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11px; color: var(--text-mut); letter-spacing: .6px; white-space: nowrap;
+}
+.booking__chev { width: 14px; height: 14px; transition: transform .2s; }
+.booking__toggle.is-open .booking__chev { transform: rotate(180deg); }
+.booking__panel {
+  margin-top: 12px; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--panel); overflow: hidden;
+}
+.booking__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  font-size: 11px; letter-spacing: .6px;
+}
+.booking__title { color: var(--text-mut); flex: 1; }
+.booking__open { display: inline-flex; align-items: center; gap: 6px; color: var(--cyan); flex: 1; justify-content: flex-end; }
+.booking__open:hover { color: var(--green); }
+.booking__open svg { width: 12px; height: 12px; }
+.segmented {
+  display: inline-flex; padding: 2px; gap: 2px;
+  border: 1px solid var(--border-2); border-radius: 999px; background: var(--bg-2);
+}
+.segmented button {
+  appearance: none; border: 0; background: transparent; color: var(--text-mut);
+  font: inherit; font-size: 10.5px; letter-spacing: .4px; padding: 3px 11px;
+  border-radius: 999px; cursor: pointer; transition: .18s; white-space: nowrap;
+}
+.segmented button[aria-pressed="true"] { background: var(--green); color: #04120c; font-weight: 700; }
+.segmented button:not([aria-pressed="true"]):hover { color: var(--text); }
+.booking__embed { --cal-h: 700px; height: var(--cal-h); overflow: hidden; background: var(--bg-2); }
+.booking__embed iframe { width: 100%; height: var(--cal-h) !important; border: 0; }
+.booking__fallback { padding: 24px; color: var(--text-dim); font-size: 13px; }
+.booking__fallback a { color: var(--green); }
 .contact__ic {
   width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0; display: grid; place-items: center;
   background: rgba(56, 247, 165, 0.08); border: 1px solid var(--border-2); color: var(--green);
@@ -451,4 +501,7 @@ svg { display: block; }
   .terminal__body { padding: 22px 18px; }
   .tl-item__date { margin-left: 0; }
   .tl-item__head { flex-wrap: wrap; }
+  .booking__embed { --cal-h: 580px; }
+  .booking__hint { display: none; }
+  .booking__title { display: none; }
 }
