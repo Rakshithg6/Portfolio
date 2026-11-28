@@ -56,6 +56,7 @@
     ]},
     { head: 'cloud / devops', ic: 'cloud', items: [
       { t: 'Docker', slug: 'docker' }, { t: 'GCP', slug: 'googlecloud' },
+      { t: 'Azure', slug: 'microsoftazure' },
       { t: 'Vercel', slug: 'vercel/ffffff' }, { t: 'Render', slug: 'render/ffffff' }
     ]},
     { head: 'tools & os', ic: 'tool', items: [
