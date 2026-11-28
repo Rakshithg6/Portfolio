@@ -350,8 +350,10 @@
 
 
   function tagHTML(item) {
-    const ic = item.slug
-      ? `<img class="tag__ic" src="${SI(item.slug)}" alt="" loading="lazy" onerror="this.remove()">`
+    let iconSrc = item.slug ? SI(item.slug) : '';
+    if (item.t === 'Azure') iconSrc = 'https://api.iconify.design/logos/microsoft-azure.svg';
+    const ic = iconSrc
+      ? `<img class="tag__ic" src="${iconSrc}" alt="" loading="lazy" onerror="this.remove()">`
       : '';
     return `<span class="tag">${ic}${esc(item.t)}</span>`;
   }
